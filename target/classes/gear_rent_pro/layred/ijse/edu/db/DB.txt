@@ -1,0 +1,110 @@
+CREATE TABLE Branch (
+    branch_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL UNIQUE,
+    address VARCHAR(255) NOT NULL,
+    contact_no VARCHAR(15)
+);
+
+CREATE TABLE EquipmentCategory (
+    category_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL UNIQUE,
+    description VARCHAR(255),
+    base_price_factor DECIMAL(5, 2) NOT NULL,
+    weekend_multiplier DECIMAL(5, 2) NOT NULL,
+    default_late_fee DECIMAL(10, 2)
+);
+
+CREATE TABLE MembershipConfig (
+    level_id INT PRIMARY KEY AUTO_INCREMENT,
+    level_name VARCHAR(50) NOT NULL UNIQUE,
+    discount_percentage DECIMAL(5, 2) NOT NULL
+);
+
+CREATE TABLE SystemConfig (
+    config_key VARCHAR(50) PRIMARY KEY,
+    config_value VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE SystemUser (
+    user_id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM('Admin', 'BranchManager', 'Staff') NOT NULL,
+    branch_id INT,
+    FOREIGN KEY (branch_id) REFERENCES Branch(branch_id)
+);
+
+CREATE TABLE Customer (
+    customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(150) NOT NULL,
+    nic_passport VARCHAR(50) NOT NULL UNIQUE,
+    contact_no VARCHAR(15),
+    email VARCHAR(100),
+    address VARCHAR(255),
+    membership_level_id INT,
+    FOREIGN KEY (membership_level_id) REFERENCES MembershipConfig(level_id)
+);
+
+CREATE TABLE Equipment (
+    equipment_id VARCHAR(50) PRIMARY KEY,
+    category_id INT NOT NULL,
+    branch_id INT NOT NULL,
+    brand VARCHAR(100),
+    model VARCHAR(100),
+    purchase_year YEAR,
+    daily_base_price DECIMAL(10, 2) NOT NULL,
+    security_deposit_amount DECIMAL(10, 2) NOT NULL,
+    current_status ENUM('Available', 'Reserved', 'Rented', 'Under Maintenance') NOT NULL,
+    FOREIGN KEY (category_id) REFERENCES EquipmentCategory(category_id),
+    FOREIGN KEY (branch_id) REFERENCES Branch(branch_id)
+);
+
+CREATE TABLE Reservation (
+    reservation_id INT PRIMARY KEY AUTO_INCREMENT,
+    equipment_id VARCHAR(50) NOT NULL,
+    customer_id INT NOT NULL,
+    branch_id INT NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    reservation_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    status ENUM('Pending', 'Converted', 'Cancelled') NOT NULL,
+    FOREIGN KEY (equipment_id) REFERENCES Equipment(equipment_id),
+    FOREIGN KEY (customer_id) REFERENCES Customer(customer_id),
+    FOREIGN KEY (branch_id) REFERENCES Branch(branch_id),
+    CHECK (DATEDIFF(end_date, start_date) <= 30)
+);
+
+CREATE TABLE Rental (
+    rental_id INT PRIMARY KEY AUTO_INCREMENT,
+    equipment_id VARCHAR(50) NOT NULL,
+    customer_id INT NOT NULL,
+    branch_id INT NOT NULL,
+    start_date DATE NOT NULL,
+    expected_end_date DATE NOT NULL,
+    rental_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    calculated_rental_amount DECIMAL(10, 2) NOT NULL,
+    security_deposit DECIMAL(10, 2) NOT NULL,
+    membership_discount DECIMAL(10, 2) DEFAULT 0.00,
+    long_rental_discount DECIMAL(10, 2) DEFAULT 0.00,
+    final_payable_amount DECIMAL(10, 2) NOT NULL,
+    payment_status ENUM('Paid', 'Partially Paid', 'Unpaid') NOT NULL,
+    rental_status ENUM('Active', 'Returned', 'Overdue', 'Cancelled') NOT NULL,
+    FOREIGN KEY (equipment_id) REFERENCES Equipment(equipment_id),
+    FOREIGN KEY (customer_id) REFERENCES Customer(customer_id),
+    FOREIGN KEY (branch_id) REFERENCES Branch(branch_id),
+    CHECK (DATEDIFF(expected_end_date, start_date) <= 30)
+);
+
+CREATE TABLE RentalSettlement (
+    settlement_id INT PRIMARY KEY AUTO_INCREMENT,
+    rental_id INT NOT NULL UNIQUE,
+    actual_return_date DATE NOT NULL,
+    late_fee_charged DECIMAL(10, 2) DEFAULT 0.00,
+    damage_description VARCHAR(255),
+    damage_charge DECIMAL(10, 2) DEFAULT 0.00,
+    total_charges DECIMAL(10, 2) NOT NULL,
+    deposit_used DECIMAL(10, 2) NOT NULL,
+    refund_amount DECIMAL(10, 2) DEFAULT 0.00,
+    amount_due_by_customer DECIMAL(10, 2) DEFAULT 0.00,
+    FOREIGN KEY (rental_id) REFERENCES Rental(rental_id)
+);

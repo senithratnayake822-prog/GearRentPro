@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.shape.*?>
+
+<HBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      prefHeight="700" prefWidth="1200" style="-fx-background-color: #f5f5f5;">
+    
+    <!-- Left Panel - Branding Section -->
+    <VBox prefWidth="600" style="-fx-background-color: #2563eb;" alignment="TOP_LEFT">
+        <padding>
+            <Insets top="60" left="60" right="60" bottom="60"/>
+        </padding>
+        
+        <!-- Logo and Title -->
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <VBox.margin>
+                <Insets bottom="60"/>
+            </VBox.margin>
+            
+            <!-- Logo Icon -->
+            <StackPane prefWidth="50" prefHeight="50" style="-fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 8;">
+                <Rectangle width="25" height="25" fill="white" arcWidth="5" arcHeight="5"/>
+            </StackPane>
+            
+            <VBox spacing="2">
+                <Label text="GearRent Pro" style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                <Label text="Equipment Rental Management" style="-fx-text-fill: rgba(255,255,255,0.8); -fx-font-size: 14px;"/>
+            </VBox>
+        </HBox>
+        
+        <!-- Main Heading -->
+        <VBox spacing="20">
+            <VBox.margin>
+                <Insets bottom="40"/>
+            </VBox.margin>
+            
+            <Label text="Streamline Your Rental&#10;Operations" wrapText="true" 
+                   style="-fx-text-fill: white; -fx-font-size: 42px; -fx-font-weight: bold; -fx-line-spacing: 5px;"/>
+            
+            <Label text="Manage equipment, track rentals, handle reservations,&#10;and generate reports—all from one powerful&#10;dashboard." 
+                   wrapText="true" style="-fx-text-fill: rgba(255,255,255,0.85); -fx-font-size: 16px; -fx-line-spacing: 3px;"/>
+        </VBox>
+        
+        <!-- Statistics Grid -->
+        <GridPane hgap="20" vgap="20">
+            <VBox.margin>
+                <Insets top="40"/>
+            </VBox.margin>
+            
+            <!-- Card 1 -->
+            <VBox spacing="10" style="-fx-background-color: rgba(255,255,255,0.15); -fx-background-radius: 12; -fx-padding: 25;" 
+                  GridPane.columnIndex="0" GridPane.rowIndex="0" prefWidth="240" prefHeight="100">
+                <Label text="500+" style="-fx-text-fill: white; -fx-font-size: 36px; -fx-font-weight: bold;"/>
+                <Label text="Equipment Tracking" style="-fx-text-fill: rgba(255,255,255,0.8); -fx-font-size: 14px;"/>
+            </VBox>
+            
+            <!-- Card 2 -->
+            <VBox spacing="10" style="-fx-background-color: rgba(255,255,255,0.15); -fx-background-radius: 12; -fx-padding: 25;" 
+                  GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="240" prefHeight="100">
+                <Label text="150+" style="-fx-text-fill: white; -fx-font-size: 36px; -fx-font-weight: bold;"/>
+                <Label text="Daily Rentals" style="-fx-text-fill: rgba(255,255,255,0.8); -fx-font-size: 14px;"/>
+            </VBox>
+            
+            <!-- Card 3 -->
+            <VBox spacing="10" style="-fx-background-color: rgba(255,255,255,0.15); -fx-background-radius: 12; -fx-padding: 25;" 
+                  GridPane.columnIndex="0" GridPane.rowIndex="1" prefWidth="240" prefHeight="100">
+                <Label text="2.5K" style="-fx-text-fill: white; -fx-font-size: 36px; -fx-font-weight: bold;"/>
+                <Label text="Active Customers" style="-fx-text-fill: rgba(255,255,255,0.8); -fx-font-size: 14px;"/>
+            </VBox>
+            
+            <!-- Card 4 -->
+            <VBox spacing="10" style="-fx-background-color: rgba(255,255,255,0.15); -fx-background-radius: 12; -fx-padding: 25;" 
+                  GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="240" prefHeight="100">
+                <Label text="12" style="-fx-text-fill: white; -fx-font-size: 36px; -fx-font-weight: bold;"/>
+                <Label text="Branches" style="-fx-text-fill: rgba(255,255,255,0.8); -fx-font-size: 14px;"/>
+            </VBox>
+        </GridPane>
+    </VBox>
+    
+    <!-- Right Panel - Login Form -->
+    <VBox prefWidth="600" style="-fx-background-color: white;" alignment="CENTER">
+        <padding>
+            <Insets top="80" left="100" right="100" bottom="80"/>
+        </padding>
+        
+        <VBox spacing="35" maxWidth="400" fillWidth="true">
+            
+            <!-- Welcome Header -->
+            <VBox spacing="10">
+                <Label text="Welcome back" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;"/>
+                <Label text="Enter your credentials to access your account" 
+                       style="-fx-font-size: 14px; -fx-text-fill: #666666;"/>
+            </VBox>
+            
+            <!-- Username Field -->
+            <VBox spacing="8">
+                <Label text="Username" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #333333;"/>
+                <TextField promptText="Enter your username" 
+                          style="-fx-background-color: white; -fx-border-color: #d1d5db; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 12; -fx-font-size: 14px;"
+                          fx:id="usernameField"/>
+            </VBox>
+            
+            <!-- Password Field -->
+            <VBox spacing="8">
+                <Label text="Password" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #333333;"/>
+                <StackPane>
+                    <PasswordField promptText="Enter your password" 
+                                  style="-fx-background-color: white; -fx-border-color: #d1d5db; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 12; -fx-font-size: 14px;"
+                                  fx:id="passwordField"/>
+                    <!-- Eye icon placeholder (would need custom implementation) -->
+                    <Label text="👁" style="-fx-font-size: 16px; -fx-text-fill: #9ca3af;" 
+                           StackPane.alignment="CENTER_RIGHT">
+                        <StackPane.margin>
+                            <Insets right="12"/>
+                        </StackPane.margin>
+                    </Label>
+                </StackPane>
+            </VBox>
+            
+            <!-- Sign In Button -->
+            <Button text="Sign In" maxWidth="Infinity" 
+                    style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: 600; -fx-background-radius: 6; -fx-padding: 14;"
+                    fx:id="signInButton">
+                <VBox.margin>
+                    <Insets top="10"/>
+                </VBox.margin>
+            </Button>
+            
+            <!-- Demo Credentials -->
+            <VBox spacing="12" style="-fx-background-color: #f9fafb; -fx-background-radius: 8; -fx-padding: 20;">
+                <VBox.margin>
+                    <Insets top="10"/>
+                </VBox.margin>
+                
+                <Label text="Demo Credentials" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #374151;"/>
+                
+                <VBox spacing="6">
+                    <Label text="Admin: admin / demo123" style="-fx-font-size: 13px; -fx-text-fill: #6b7280;"/>
+                    <Label text="Manager: john.manager / demo123" style="-fx-font-size: 13px; -fx-text-fill: #6b7280;"/>
+                    <Label text="Staff: sarah.staff / demo123" style="-fx-font-size: 13px; -fx-text-fill: #6b7280;"/>
+                </VBox>
+            </VBox>
+            
+        </VBox>
+    </VBox>
+    
+</HBox>
